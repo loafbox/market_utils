@@ -13,6 +13,7 @@ class Bar:
     volume_total: int = 0
     largest_buy: int = 0
     largest_sell: int = 0
+    recent_cvd: int = 0
     bar_start: datetime = None
 
     def get_direction(self) -> str:
@@ -45,6 +46,7 @@ class Bar:
             "volume_total": self.volume_total,
             "largest_buy": self.largest_buy,
             "largest_sell": self.largest_sell,
+            "recent_cvd": self.recent_cvd,
             "bar_start": self.bar_start.isoformat() if self.bar_start else None
         }
 
@@ -55,7 +57,7 @@ class Bar:
             f"Vol={self.volume_total:,} Δ={self.volume_delta:+,} | "
             f"Dir={self.get_direction()} | "
             f"Largest Buy={self.largest_buy:,} Sell={self.largest_sell:,} "
-            f"AggΔ={self.aggression_delta():+,})"
+            f"AggΔ={self.aggression_delta():+,} RecentCVD={self.recent_cvd:+,})"
         )
 
     def __str__(self) -> str:
@@ -70,3 +72,4 @@ class Bar:
         self.volume_total = 0
         self.largest_buy = 0
         self.largest_sell = 0
+        self.recent_cvd = 0
